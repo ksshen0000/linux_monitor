@@ -2,6 +2,7 @@ import type {
   LogRotationProfile,
   LogRotationValidationResponse,
   OverviewStats,
+  ProcessInfo,
   PortInfo,
 } from "./types";
 
@@ -31,6 +32,10 @@ export function fetchPorts() {
   return request<PortInfo[]>("/ports");
 }
 
+export function fetchProcesses(limit = 20) {
+  return request<ProcessInfo[]>(`/processes?limit=${limit}`);
+}
+
 export function fetchLogrotateProfiles() {
   return request<LogRotationProfile[]>("/logrotate/profiles");
 }
@@ -48,4 +53,3 @@ export function validateLogrotateProfile(profile: LogRotationProfile) {
     body: JSON.stringify(profile),
   });
 }
-

@@ -31,6 +31,18 @@ class PortInfo(BaseModel):
     process: str | None = None
 
 
+class ProcessInfo(BaseModel):
+    pid: int
+    name: str
+    username: str | None = None
+    status: str
+    cpu_percent: float
+    memory_percent: float
+    memory_rss_bytes: int
+    threads: int
+    command: str
+
+
 class LogRotationProfile(BaseModel):
     name: str = Field(min_length=1, max_length=50)
     path: str = Field(min_length=1)

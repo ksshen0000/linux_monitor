@@ -3,10 +3,11 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.schemas import LogRotationProfile, LogRotationValidationResponse, PortInfo
+from backend.app.schemas import LogRotationProfile, LogRotationValidationResponse, PortInfo, ProcessInfo
 from backend.app.services.logrotate import load_profiles, save_profiles, validate_profile
 from backend.app.services.metrics import get_overview
 from backend.app.services.ports import get_open_ports
+from backend.app.services.processes import get_top_processes
 
 app = FastAPI(
     title="Linux Monitor API",
@@ -43,6 +44,14 @@ def ports() -> list[PortInfo]:
         raise HTTPException(status_code=500, detail=f"failed to inspect open ports: {exc}") from exc
 
 
+@app.get("/api/processes", response_model=list[ProcessInfo])
+def processes(limit: int = 20) -> list[ProcessInfo]:
+    try:
+        return get_top_processes(limit=max(1, min(limit, 100)))
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"failed to inspect processes: {exc}") from exc
+
+
 @app.get("/api/logrotate/profiles", response_model=list[LogRotationProfile])
 def get_logrotate_profiles() -> list[LogRotationProfile]:
     return load_profiles()
@@ -61,4 +70,3 @@ def put_logrotate_profiles(profiles: list[LogRotationProfile]) -> list[LogRotati
 
     save_profiles(profiles)
     return profiles
-

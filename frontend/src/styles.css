@@ -126,6 +126,54 @@ th {
   margin-bottom: 1.5rem;
 }
 
+.page-switcher {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-switcher h2 {
+  margin: 0;
+}
+
+.page-switcher-actions,
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav-button,
+.tab-button {
+  border: 1px solid rgba(20, 32, 51, 0.1);
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.nav-button.active,
+.tab-button.active {
+  background: #142033;
+  color: white;
+  box-shadow: 0 12px 24px rgba(20, 32, 51, 0.16);
+}
+
+.nav-button:hover,
+.tab-button:hover {
+  transform: translateY(-1px);
+}
+
+.tab-strip {
+  margin-bottom: 1.25rem;
+}
+
 .stats-grid,
 .content-grid {
   display: grid;
@@ -139,6 +187,10 @@ th {
 
 .content-grid {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.content-grid.single-column {
+  grid-template-columns: 1fr;
 }
 
 .stat-card strong {
@@ -199,6 +251,27 @@ th {
 .table-wrap {
   overflow: auto;
   margin-top: 1rem;
+}
+
+.section-copy {
+  margin: 0.75rem 0 0;
+}
+
+.process-cell {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.process-cell span,
+.command-cell {
+  color: var(--ink-soft);
+}
+
+.command-cell {
+  max-width: 420px;
+  word-break: break-word;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
 }
 
 .logrotate-panel {
@@ -339,12 +412,18 @@ th {
 
 @media (max-width: 1120px) {
   .hero,
+  .page-switcher,
   .stats-grid,
   .content-grid,
   .logrotate-layout,
   .editor-grid,
   .create-grid {
     grid-template-columns: 1fr;
+  }
+
+  .page-switcher {
+    align-items: start;
+    flex-direction: column;
   }
 }
 

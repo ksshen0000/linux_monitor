@@ -24,6 +24,18 @@ export type PortInfo = {
   process?: string | null;
 };
 
+export type ProcessInfo = {
+  pid: number;
+  name: string;
+  username?: string | null;
+  status: string;
+  cpu_percent: number;
+  memory_percent: number;
+  memory_rss_bytes: number;
+  threads: number;
+  command: string;
+};
+
 export type LogRotationProfile = {
   name: string;
   path: string;
@@ -46,4 +58,3 @@ export type LogRotationValidationResponse = {
   config: string;
   errors: string[];
 };
-
